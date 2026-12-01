@@ -1,5 +1,6 @@
 # Status Update - October 2026
-#### By Ian McCormack
+**By Ian McCormack**
+
 We are building BorrowSanitizer: an LLVM-based instrumentation tool for finding violations of Rust’s aliasing model in multilanguage applications. If you are new to this project, then we recommend checking out the [introduction](https://borrowsanitizer.com/intro.html) or our [first status update](https://borrowsanitizer.com/status/january_2026.html) before continuing.
 
 We are in the midst of a large-scale evaluation of BorrowSanitizer, so we opted to keep things short this month. You can expect a much longer blog post next month, along with our experimental data. Here's what's new:
