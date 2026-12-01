@@ -13,7 +13,7 @@ Here's what we have been up to:
 
 * Co-author Molly MacLaren gave a [recorded talk](https://youtu.be/T5wRxD8uzn8) on Tree Borrows, BorrowSanitizer, and the above evaluations at UW-Madison.
 
-We also have a preprint describing our architecture and our results. You can read it [here](pdfs/borrowsanitizer.pdf), and it will soon be available on arXiv. This was coauthored with two of our summer research students, [Rafayel Amirkhanyan](https://github.com/Gitter499) and [Ryan Hung](https://github.com/vnt1c); [Shinhae Kim](https://shinhae-kim.github.io), a collaborator from Cornell; and our advisors, [Jonathan Aldrich](https://www.cs.cmu.edu/~aldrich/) and [Joshua Sunshine](https://www.cs.cmu.edu/~jssunshi/). 
+We also have a preprint describing our architecture and our results. You can read it [here](../pdfs/borrowsanitizer.pdf), and it will soon be available on arXiv. This was coauthored with two of our summer research students, [Rafayel Amirkhanyan](https://github.com/Gitter499) and [Ryan Hung](https://github.com/vnt1c); [Shinhae Kim](https://shinhae-kim.github.io), a collaborator from Cornell; and our advisors, [Jonathan Aldrich](https://www.cs.cmu.edu/~aldrich/) and [Joshua Sunshine](https://www.cs.cmu.edu/~jssunshi/). 
 
 ### Finding New Bugs
 We ran BorrowSanitizer on more than 440,000 tests from 25,352 libraries derived from the evaluation datasets of CapsLock and [MiriLLI](https://arxiv.org/abs/2404.11671v5). We are in the process of filing reports for the 124 unique, previously undiscovered bugs we identified from BorrowSanitizer's output.

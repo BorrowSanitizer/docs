@@ -6,7 +6,7 @@ We presented our work at the following venues:
 
 * 2025 Workshop on Supporting Memory Safety in LLVM - [Site](https://discourse.llvm.org/t/cfp-2025-workshop-on-supporting-memory-safety-in-llvm/88184), [Slides](pdfs/LLVM2025_presentation.pdf)
 
-* 2025 Rust Verification Workshop - [Site](https://sites.google.com/view/rustverify2025), [Abstract](pdfs/RW2025_abstract.pdf), [Slides](pdfs/RW2025_presentation.pdf)
+* 2025 Rust Verification Workshop - [Site](https://sites.google.com/view/rustverify2025), [Abstract](pdfs/rw2025.pdf), [Slides](pdfs/RW2025_presentation.pdf)
 
 ## Team
 Please reach out to us if you are interested in contributing to this project. Current and past contributors include (in no particular order):
