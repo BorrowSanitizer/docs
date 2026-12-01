@@ -7,7 +7,7 @@ Here's what we have been up to:
 
 * We identified 124 new aliasing bugs, including one that triggered a miscompilation in [Hurl](https://github.com/Orange-OpenSource/hurl/issues/5414): an HTTP utility implemented in Rust. 
 
-* We compared BorrowSanitizer against Miri and [CapsLock](https://dl.acm.org/doi/10.1145/3719027.3744861): an emulated RISC-V extension for finding aliasing bugs. We are 10.35$\times$ faster than Miri and 9.54$\times$ faster than CapsLock on test cases from 100 crates, while using less memory than either tool.
+* We compared BorrowSanitizer against Miri and [CapsLock](https://dl.acm.org/doi/10.1145/3719027.3744861): an emulated RISC-V extension for finding aliasing bugs. BSan is 5.6$\times$ faster in wall-clock time per-library than Miri, and more than 2$\times$ faster than CapsLock, while using less memory than either tool.
 
 * We compared our aliasing violation detection rate to Miri's, reproducing 96% of the aliasing violations from the [Tree Borrows](https://dl.acm.org/doi/10.1145/3735592) analysis and identifying over 4,000 aliasing violations where Miri halts on an unsupported operation (e.g. FFI).
 
@@ -42,9 +42,21 @@ This had an observable impact on the behavior of the application. We used an age
 
 ### Performance
 
-We ran BorrowSanitizer, Miri, and CapsLock on the 100 most downloaded crates on crates.io and measured execution time and memory usage per test suite. By geometric mean, BorrowSanitizer was 10.35$\times$ faster than Miri and 9.54$\times$ faster than CapsLock. Miri used 3.85$\times$ as much memory as BorrowSanitizer, and CapsLock used 1.73$\times$ as much.
+We ran BorrowSanitizer, Miri, and CapsLock on the 100 most downloaded crates on crates.io and measured execution time, total wall-clock time, and memory usage per test and crate testbench. We used the geometric means of each ratio to BorrowSanitizer's metrics in the tables below:
 
-Why is BorrowSanitizer much more performant? Miri uses the same Tree Borrows analysis, but it does so inside an interpreter. CapsLock tracks lighter-weight capability metadata, but it depends on emulated hardware. BorrowSanitizer avoids both costs by instrumenting programs that run natively.
+| Miri's Ratio to BSan*   | Libtest execution | Wall-clock | Memory use |
+|:---------------------------|------------------:|-----------:|-----------:|
+| Geomean Per Test         |            11.18$\times$ |      6.98$\times$ |      4.62$\times$ |
+| Geomean Per Crate      |            10.35$\times$ |      5.55$\times$ |      3.85$\times$ |
+
+*BorrowSanitizer used an unoptimized sysroot in this comparison, as Miri disables optimizations by default.
+
+| CapsLock's Ratio to BSan   | Libtest execution | Wall-clock | Memory use |
+|:---------------------------|------------------:|-----------:|-----------:|
+| Geomean Per Test     |            11.89$\times$ |      2.48$\times$ |      1.77$\times$ |
+| Geomean Per Crate  |             9.54$\times$ |      2.12$\times$ |      1.73$\times$ |
+
+Why is BorrowSanitizer so much more performant? Miri uses the same Tree Borrows analysis, but it does so inside an interpreter. CapsLock tracks lighter-weight capability metadata, but it depends on emulated hardware. BorrowSanitizer avoids both costs by instrumenting programs that run natively.
 
 ### Detecting Aliasing Violations
 
