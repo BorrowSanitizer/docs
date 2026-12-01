@@ -7,6 +7,9 @@ title = "BorrowSanitizer"
 [preprocessor.rss-feed]
 renderers = ["html"]
 
+[preprocessor.katex]
+after = ["links"]
+
 [output.html]
 git-repository-url = "https://github.com/BorrowSanitizer"
 site-url = "https://borrowsanitizer.com/"

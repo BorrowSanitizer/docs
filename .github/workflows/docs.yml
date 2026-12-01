@@ -35,6 +35,7 @@ jobs:
           rustup update
           cargo install mdbook
           cargo install mdbook-rss-feed
+          cargo install mdbook-katex
       - name: Restore mtimes from git history
         run: |
           python3 - <<'EOF'
