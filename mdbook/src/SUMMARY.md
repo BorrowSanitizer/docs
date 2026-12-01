@@ -14,5 +14,6 @@
 * [August 2026](status/august_2026.md)
 * [September 2026](status/september_2026.md)
 * [October 2026](status/october_2026.md)
+* [November 2026](status/november_2026.md)
 --------------
 [About](about.md)
